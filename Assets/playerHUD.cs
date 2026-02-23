@@ -16,7 +16,7 @@ public class playerHUD : MonoBehaviour
 
     public void SetHP(int health)
     {
-        healthSlider.value =    ;
+        healthSlider.value = health;
     }
     public void SetSP(int spirit)
     {
