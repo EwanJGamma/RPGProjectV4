@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 public enum CombatState {NULL, START, PTURN, ETURN, VICTORY, DEFEAT }
 //This holds the states we'll be using during the battle so the script knows what it should do next based on the actions taken by the player or enemy.
 
@@ -11,11 +12,17 @@ public class CombatSystem : MonoBehaviour
     //This is the combat script, it handles all the stuff we need for setting up combat and making it run smoothly. Including the UI.
     public GameObject playerCombatPrefab;
     public GameObject enemyCombatPrefab;
+    public GameObject Guardsman;
+    public GameObject RagingTiger;
+    public GameObject DivineGeneral;
     public CombatState state;
     public GameObject playerHUD;
     public HPSPManagement hpspManagement;
     public Unit Unit;
     public playerHUD PlayerHUD;
+    public int sceneBuildIndex;
+    public EnemyDestroyed enemyDestroyed;
+    public EnemyHandler enemyHandler;
 
     //This sends the information of the combat stations to the script so we can always put the Player / Enemy in the right place.
     public Transform playerCombatStation;
@@ -36,6 +43,8 @@ public class CombatSystem : MonoBehaviour
         StartCoroutine(CombatSetup());
         //This makes the Combat system flow as turn based, Setting the state to combat start
     }
+
+   
 
     IEnumerator CombatSetup()
     {
@@ -70,6 +79,8 @@ public class CombatSystem : MonoBehaviour
         //Is the enemy dead now?
         if (isDead)
         {
+            dialogueText.text = "You have defeated the " + enemyUnit.unitName + "!";
+            yield return new WaitForSeconds(2f);
             state = CombatState.VICTORY;
             EndCombat();
         }
@@ -107,7 +118,8 @@ public class CombatSystem : MonoBehaviour
         {
             if (state == CombatState.VICTORY)
             {
-                dialogueText.text = "You have defeated the " + enemyUnit.unitName + "!";
+                EnemyHandler.guardsman1 = true;
+                SceneManager.LoadScene(0);
             }
             else if (state == CombatState.DEFEAT)
             {
@@ -125,4 +137,6 @@ public class CombatSystem : MonoBehaviour
         if (state == CombatState.PTURN)
         StartCoroutine(PAttack());
     }
+
+
 }

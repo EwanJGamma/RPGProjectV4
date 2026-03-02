@@ -24,7 +24,5 @@ public class PlayerMovement : MonoBehaviour
     {
         movement = new Vector2(horizontal, vertical).normalized;
         PBody.linearVelocity = new Vector2(movement.x * Speed, movement.y * Speed) * Time.deltaTime;
-
-        Debug.Log(movement);
     }
 }

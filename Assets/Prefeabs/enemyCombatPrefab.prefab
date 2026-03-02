@@ -170,8 +170,9 @@ MonoBehaviour:
   unitName: Guardsman
   unitThreat: 1
   damage: 22
-  maxHP: 300
-  HP: 300
+  maxHP: 100
+  HP: 100
+  SP: 0
 --- !u!1 &4649007235939508941
 GameObject:
   m_ObjectHideFlags: 0
